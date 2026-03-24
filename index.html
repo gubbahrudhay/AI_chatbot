@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-robot"></i>
+                <h2>AI Workspace</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" id="tab-text">
+                    <i class="fas fa-comment-alt"></i> Text Chat (OpenRouter)
+                </button>
+                <button class="nav-btn" id="tab-image">
+                    <i class="fas fa-image"></i> Image Gen (HuggingFace)
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="nav-btn" id="tab-settings">
+                    <i class="fas fa-key"></i> API Keys
+                </button>
+                <button class="nav-btn" id="theme-toggle">
+                    <i class="fas fa-moon"></i> Toggle Theme
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Work Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="chat-header">
+                <div>
+                    <h2 id="current-mode-title">Text Chat</h2>
+                    <span class="status">Online</span>
+                </div>
+                <div class="header-actions">
+                    <button id="clear-chat" aria-label="Clear Chat" title="Clear Conversation"><i class="fas fa-trash"></i></button>
+                </div>
+            </header>
+
+            <!-- Chat Area -->
+            <div class="chat-box" id="chat-box">
+                <div class="welcome-message">
+                    <h1 id="welcome-title">How can I help you today?</h1>
+                    <p id="welcome-subtitle">Select a mode from the left sidebar to begin.</p>
+                </div>
+            </div>
+
+            <!-- Settings Panel Overlay -->
+            <div class="settings-overlay hidden" id="settings-panel">
+                <div class="settings-modal">
+                    <div class="settings-header">
+                        <h3>API Configuration</h3>
+                        <button id="close-settings"><i class="fas fa-times"></i></button>
+                    </div>
+                    <p>Your keys are saved locally in your browser.</p>
+                    <div class="input-group">
+                        <label for="openrouter-key">OpenRouter API Key:</label>
+                        <input type="password" id="openrouter-key" placeholder="sk-or-v1-...">
+                    </div>
+                    <div class="input-group">
+                        <label for="hf-key">Hugging Face Token:</label>
+                        <input type="password" id="hf-key" placeholder="hf_...">
+                    </div>
+                    <button id="save-settings-btn" class="save-btn">Save API Keys</button>
+                </div>
+            </div>
+
+            <!-- Typing Indicator -->
+            <div class="typing-indicator hidden" id="typing-indicator">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <span class="typing-text" id="typing-text">Bot is computing...</span>
+            </div>
+
+            <!-- Input Area -->
+            <footer class="chat-input-area">
+                <div class="input-wrapper">
+                    <textarea id="user-input" placeholder="Type a message..." rows="1"></textarea>
+                    <button id="send-btn" disabled aria-label="Send Message" title="Send Message"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </footer>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
